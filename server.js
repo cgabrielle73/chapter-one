@@ -2,9 +2,14 @@ import http from 'http';
 
 const PORT = 3000;
 
+const routes = {
+    "/": "Initial book page",
+    "/book": "Book Page"
+}
+
 const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Curso node.js");
+    res.end(routes[req.url]);
 })
 
 

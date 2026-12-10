@@ -1,18 +1,19 @@
 import express from 'express';
+import databaseConnection from './config/db-connection.js';
+import { books } from './models/Books.js';
 
 const app = express();
 app.use(express.json());
 
-const books = [
-    {
-        id: 1,
-        book: "Harry Potter and the Philosopher Stone",
-    },
-    {
-        id: 2,
-        book: "Fourth Wing",
-    },
-];
+const dbConnection = await databaseConnection();
+
+dbConnection.on("error", (error) => {
+    console.error("An error occurred: ,", error);
+});
+
+dbConnection.once("open", () => {
+    console.log("Connection open");
+});
 
 const findBookById = (id) => {
     return books.findIndex(book => Number(id) === book.id)
@@ -22,8 +23,9 @@ app.get("/", (req, res) => {
     res.status(200).send("Initial Chapter One page")
 });
 
-app.get("/books", (req, res) => {
-    res.status(200).json(books)
+app.get("/books", async (req, res) => {
+    const booksList = await books.find({});
+    res.status(200).json(booksList)
 });
 
 app.get("/books/:id", (req, res) => {

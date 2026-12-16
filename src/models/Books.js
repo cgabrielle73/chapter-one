@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const bookSchema = new mongoose.Schema({
-    _id: {type: mongoose.Schema.Types.ObjectId},
+    // _id: {type: mongoose.Schema.Types.ObjectId},
     book: {type: String, required: true},
     author: {type: String, required: true},
     editor: {type: String, required: true},

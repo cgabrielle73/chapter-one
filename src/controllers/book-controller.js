@@ -1,3 +1,4 @@
+import { author } from '../models/Author.js';
 import { books } from '../models/Books.js';
 
 
@@ -21,9 +22,15 @@ export class BookController {
     }
 
     static async createNewBooks (req, res) {
+        const { authorId, ...rest } = req.body;
         try {
-            const aa = await books.create(req.body);
-            console.log(aa)
+            const findAuthorById = await author.findById(authorId);
+
+            const finalBookObject = {
+                ...rest,
+                author: { ...findAuthorById._doc }
+            };
+            await books.create(finalBookObject);
             res.status(201).json(
                 {
                     code: 201,

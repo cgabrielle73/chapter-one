@@ -71,4 +71,15 @@ export class BookController {
             res.status(500).json({ message: `${error.message}` });
         }
     }
+
+    static async findBooksByAuthor (req, res) {
+        try {
+            const searchResult = await books.find({ 
+                "author.name" : req.query.author
+            })
+            res.status(201).json(searchResult);
+        } catch (error) {
+            res.status(500).json({ message: `${error.message}` });
+        }
+    }
 }
